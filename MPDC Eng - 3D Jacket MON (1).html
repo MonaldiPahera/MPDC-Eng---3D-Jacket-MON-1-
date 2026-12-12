@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPDC Eng - 3D Jacket</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f5f7fa;
+      color: #111827;
+    }
+    .brand-banner {
+      width: 100%;
+      max-width: 1180px;
+      background: #d9e4f5;
+      border: 1px solid #b8c8e0;
+      border-radius: 6px;
+      padding: 8px 14px;
+      margin-bottom: 12px;
+      line-height: 1.15;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 36px;
+      flex-wrap: wrap;
+    }
+    .header-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      flex: 1 1 auto;
+    }
+    .header-left h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: #111827;
+    }
+    .brand-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+      flex: 0 1 auto;
+      line-height: 1.05;
+    }
+    .brand-title {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      color: #000000;
+    }
+    .brand-title .eng-red {
+      color: #e11d1d;
+    }
+    .brand-sub {
+      font-size: 7.5px;
+      font-weight: 500;
+      color: #000000;
+      margin-top: 1px;
+    }
+    .brand-sub .cap-red {
+      color: #e11d1d;
+      font-weight: 600;
+    }
+    .brand-contact {
+      font-size: 7.5px;
+      color: #374151;
+      margin-top: 1px;
+    }
+    h2 { margin: 0; font-size: 14px; font-weight: 600; color: #1f2937; }
+    .hint { font-size: 12px; color: #4b5563; margin-bottom: 10px; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; align-items: center; }
+    .tbl-head-bar {
+      width: 100%;
+      max-width: 1180px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin: 16px 0 8px;
+    }
+    label.tol-box { font-size: 12px; color: #111827; display: inline-flex; align-items: center; gap: 5px; font-weight: 600; cursor: pointer; }
+    input.tol-input {
+      width: 68px;
+      padding: 5px 6px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      font-size: 12px;
+      background: #ffffff;
+      color: #111827;
+      text-align: center;
+    }
+    select.align-sel {
+      padding: 5px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      font-size: 12px;
+      background: #ffffff;
+      color: #111827;
+      font-weight: 600;
+    }
+    button {
+      background: #111827;
+      color: #ffffff;
+      border: 1px solid #111827;
+      padding: 7px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    button:hover { background: #374151; }
+    button.alt {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+    }
+    button.alt:hover { background: #1e40af; }
+    .status-note { font-size: 12px; color: #15803d; font-weight: 600; margin-left: 4px; }
+    .memo-card {
+      width: 100%;
+      max-width: 1180px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+    .memo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+    }
+    .memo-field { display: flex; flex-direction: column; gap: 3px; }
+    .memo-field label { font-size: 11px; font-weight: 700; color: #374151; }
+    .memo-field input {
+      padding: 5px 7px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      font-size: 12px;
+      color: #111827;
+      background: #f9fafb;
+    }
+    .canvas-box {
+      width: 100%;
+      max-width: 1180px;
+      height: 560px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      overflow: hidden;
+      cursor: grab;
+      touch-action: none;
+    }
+    .canvas-box:active { cursor: grabbing; }
+    canvas { display: block; width: 100%; height: 100%; }
+    textarea {
+      width: 100%;
+      max-width: 1180px;
+      height: 140px;
+      background: #ffffff;
+      color: #111827;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 8px;
+      font-family: monospace;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+    .tbl-wrap { width: 100%; max-width: 1180px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; background: #ffffff; }
+    th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: center; white-space: nowrap; }
+    th { background: #e5e7eb; color: #111827; }
+    td[contenteditable="true"] { background: #f9fafb; }
+    select.stage-sel {
+      background: #ffffff;
+      color: #111827;
+      border: 1px solid #9ca3af;
+      border-radius: 4px;
+      padding: 3px 6px;
+      font-size: 12px;
+      text-align: center;
+      text-align-last: center;
+    }
+    .pend {
+      background: #e5e7eb;
+      color: #374151;
+      font-weight: 700;
+      text-align: center;
+    }
+    .ok {
+      background: #38a13a;
+      color: #ffffff;
+      font-weight: 700;
+      text-align: center;
+    }
+    .mod {
+      background: #ffc000;
+      color: #111827;
+      font-weight: 700;
+      text-align: center;
+    }
+    .crit {
+      background: #ff0000;
+      color: #ffffff;
+      font-weight: 700;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="brand-banner">
+    <div class="header-left">
+      <h1>MPDC Eng - 3D Jacket</h1>
+    </div>
+    <div class="brand-right">
+      <div class="brand-title">MPDC <span class="eng-red">ENG.</span></div>
+      <div class="brand-sub">
+        <span class="cap-red">M</span>onaldi <span class="cap-red">P</span>ahera <span class="cap-red">D</span>imensional <span class="cap-red">C</span>ontrol <span class="cap-red">En</span>gineering
+      </div>
+      <div class="brand-contact">monaldi_pahera@yahoo.com</div>
+    </div>
+  </div>
+
+  <div class="hint">
+    Drag on the 3D viewport to rotate freely • Supports 3 to 8 legs &amp; custom IDs • Toggle P2P perimeter, diagonal &amp; Column Height independently • Leg ID, Elev &amp; leader lines auto-shift clear of labels
+  </div>
+
+  <div class="memo-card">
+    <div class="memo-grid">
+      <div class="memo-field">
+        <label for="memoDocNo">Structural Eng Memo Header — Doc / Memo No.</label>
+        <input id="memoDocNo" type="text" value="MPDC-SE-MEMO-001" />
+      </div>
+      <div class="memo-field">
+        <label for="memoStructEng">Structural Eng</label>
+        <input id="memoStructEng" type="text" value="Lead Structural Engineer" />
+      </div>
+      <div class="memo-field">
+        <label for="memoLeadDc">Lead DC</label>
+        <input id="memoLeadDc" type="text" value="Lead Dimensional Control" />
+      </div>
+      <div class="memo-field">
+        <label for="memoRefCode">Code / Datum Ref</label>
+        <input id="memoRefCode" type="text" value="Virtual Rap-Line &amp; Datum Output" />
+      </div>
+    </div>
+  </div>
+
+  <div class="bar">
+    <button type="button" onclick="stepRotate(-0.22, 0)">Rotate Left</button>
+    <button type="button" onclick="stepRotate(0.22, 0)">Rotate Right</button>
+    <button type="button" onclick="stepRotate(0, -0.14)">Tilt Up</button>
+    <button type="button" onclick="stepRotate(0, 0.14)">Tilt Down</button>
+    <label class="tol-box">
+      <input id="showDevArrowsChk" type="checkbox" checked onchange="toggleDevArrows(this.checked)" />
+      Show Dev Arrows
+    </label>
+    <label class="tol-box">
+      <input id="showP2p3dChk" type="checkbox" checked onchange="toggleP2p3d(this.checked)" />
+      Show P2P 3D
+    </label>
+    <label class="tol-box">
+      <input id="showP2pDiag3dChk" type="checkbox" checked onchange="toggleP2pDiag3d(this.checked)" />
+      Show P2P Diag 3D
+    </label>
+    <label class="tol-box">
+      <input id="showColHeight3dChk" type="checkbox" checked onchange="toggleColHeight3d(this.checked)" />
+      Show Col Height 3D
+    </label>
+    <label class="tol-box">
+      Col H Shift (px):
+      <input id="colHShiftInput" class="tol-input" type="number" value="0" step="2" oninput="updateColHShift(this.value)" />
+    </label>
+    <label class="tol-box">
+      Diag Pos (0.20–0.80):
+      <input id="diagPosInput" class="tol-input" type="number" value="0.73" min="0.20" max="0.80" step="0.02" oninput="updateDiagPos(this.value)" />
+    </label>
+    <label class="tol-box">
+      Diag Shift (px):
+      <input id="diagShiftInput" class="tol-input" type="number" value="0" step="2" oninput="updateDiagShift(this.value)" />
+    </label>
+    <label class="tol-box">
+      Elev Align:
+      <select id="elevAlignSel" class="align-sel" onchange="updateElevAlign(this.value)">
+        <option value="left" selected>Left</option>
+        <option value="center">Center</option>
+        <option value="right">Right</option>
+      </select>
+    </label>
+    <label class="tol-box">
+      Elev Extra X (px):
+      <input id="elevOffsetX" class="tol-input" type="number" value="0" step="4" oninput="updateElevOffset('x', this.value)" />
+    </label>
+    <label class="tol-box">
+      Elev Extra Y (px):
+      <input id="elevOffsetY" class="tol-input" type="number" value="0" step="4" oninput="updateElevOffset('y', this.value)" />
+    </label>
+    <button type="button" onclick="syncPaste()">Sync Pasted Data</button>
+    <button type="button" class="alt" onclick="copyForSpreadsheet()">Copy to Spreadsheet</button>
+    <button type="button" class="alt" onclick="downloadSpreadsheetCSV()">Download CSV</button>
+    <button type="button" onclick="downloadPNG()">Save PNG</button>
+    <span id="pasteStatus" class="status-note"></span>
+  </div>
+
+  <div class="canvas-box" id="canvasBox">
+    <canvas id="scene"></canvas>
+  </div>
+
+  <div style="margin-top: 14px;">
+    <h2>Copy &amp; Paste Table from Spreadsheet (Leg Data &amp; Optional Point-to-Point Check Block)</h2>
+  </div>
+  <textarea id="pasteBox" onpaste="handleDirectPaste(event)" oninput="syncPaste()" onchange="syncPaste()">TARGET ELEV	Leg ID	Calculated Actual (Proj.)			Design (Plan)			DEVIATION (mm)						Act Slope (°)		
+TZ		Calc Act X	Calc Act Y	Calc Act Z	Design X	Design Y	Design Z	Dev-X (mm)	Vector X	Dev-Y (mm)	Vector Y	Dev-Z (mm)	Vector Z	Horizontal Azimuth	Batter Angle	CONSTRUCTION STAGE
+-62.900	1A	500.000	500.000	-62.900	500.000	500.000	-62.900	-4	← 4 mm W	-7	↓ 7 mm S	0	0 (Up↔Down)	89.775863	84.298505	Fit-Up
+6.500	1AT	500.000	506.943	6.500	500.000	506.940	6.500	0	0 (E↔W)	3	↑ 3 mm N	0	0 (Up↔Down)	89.775863	84.298505	WELDED
+-62.900	1B	530.007	499.999	-62.900	530.000	500.000	-62.900	2	→ 2 mm E	-1	↓ 1 mm S	0	0 (Up↔Down)	89.808376	84.308449	WELDED
+6.500	1BT	530.002	506.938	6.500	530.000	506.940	6.500	2	→ 2 mm E	-2	↓ 2 mm S	0	0 (Up↔Down)	89.808376	84.308449	WELDED
+-62.900	2B	530.001	528.282	-62.900	530.000	528.280	-62.900	-3	← 3 mm W	2	↑ 2 mm N	0	0 (Up↔Down)	90.223487	84.271112	WELDED
+6.500	2BT	530.000	521.342	6.500	530.000	521.340	6.500	0	0 (E↔W)	1	↑ 1 mm N	0	0 (Up↔Down)	90.223487	84.271112	WELDED
+-62.900	2A	500.006	528.280	-62.901	500.000	528.280	-62.900	1	→ 1 mm E	0	0 (N↔S)	-1	▼ 1 mm Down	131.656088	45.413757	WELDED
+6.500	2AT	500.002	521.344	6.500	500.000	521.340	6.500	2	→ 2 mm E	3	↑ 3 mm N	0	0 (Up↔Down)	131.656088	45.413757	WELDED</textarea>
+
+  <div class="tbl-head-bar">
+    <h2>AUTOMATED DATUM VIRTUAL RAP-LINED RESULTS (ACP vs DCP)</h2>
+    <label class="tol-box">
+      Allowable Tolerance (mm):
+      <input id="tolProjInput" class="tol-input" type="number" value="10" min="0" step="1" oninput="updateTol('proj', this.value)" />
+    </label>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Leg ID</th>
+          <th>Dev X (O)</th>
+          <th>Dev Y (Q)</th>
+          <th>Dev Z (S)</th>
+          <th>CONSTRUCTION STAGE</th>
+          <th>Compliance Status</th>
+          <th>Lead DC &amp; Structural Eng Instruction</th>
+        </tr>
+      </thead>
+      <tbody id="projBody"></tbody>
+    </table>
+  </div>
+
+  <div class="tbl-head-bar">
+    <h2>Point-to-Point Check</h2>
+    <label class="tol-box">
+      Allowable Tolerance (mm):
+      <input id="tolP2pInput" class="tol-input" type="number" value="6" min="0" step="1" oninput="updateTol('p2p', this.value)" />
+    </label>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Start Point (From)</th>
+          <th>End Point (To)</th>
+          <th>Actual Distance</th>
+          <th>Design Distance</th>
+          <th>Deviation (mm)</th>
+          <th>CONSTRUCTION STAGE</th>
+          <th>Compliance Status</th>
+          <th>Lead DC &amp; Structural Eng Instruction</th>
+        </tr>
+      </thead>
+      <tbody id="p2pBody"></tbody>
+    </table>
+  </div>
+
+  <div class="tbl-head-bar">
+    <h2>Column Height Check (All Legs — Separate Block)</h2>
+    <label class="tol-box">
+      Allowable Tolerance (mm):
+      <input id="tolColInput" class="tol-input" type="number" value="6" min="0" step="1" oninput="updateTol('col', this.value)" />
+    </label>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Column Span (From → To)</th>
+          <th>Actual Height (m)</th>
+          <th>Design Height (m)</th>
+          <th>Deviation (mm)</th>
+          <th>CONSTRUCTION STAGE</th>
+          <th>Compliance Status</th>
+          <th>Lead DC &amp; Structural Eng Instruction</th>
+        </tr>
+      </thead>
+      <tbody id="colHeightBody"></tbody>
+    </table>
+  </div>
+
+  <script>
+    const UNIT_ARROW_LEN = 20;
+    const LABEL_OFFSET_FROM_TIP = 18;
+    const LABEL_DIST = UNIT_ARROW_LEN + LABEL_OFFSET_FROM_TIP; // 38
+    const DEV_FONT = 'bold 13px Arial';
+    const P2P_FONT = '11px Arial';
+    const COL_H_FONT = '11px Arial';
+
+    const JACKET_COLOR = '#cbd5e1';
+    const JACKET_BRACING_COLOR = '#94a3b8';
+    const ARROW_BLUE = '#2563eb';
+    const DIAG_BLUE = '#2563eb';
+    const DEV_BLACK = '#111827';
+    const ID_GREEN = '#15803d';
+    const ELEV_NAVY = '#1e3a8a';
+    const COL_H_TEAL = '#0f766e';
+
+    let DESIGN_COORDS = {};
+    let ACTUAL_COORDS = {};
+    let LEG_ELEV = {};
+    let NODES = {};
+    let tolProj = 10;
+    let tolP2p = 6;
+    let tolCol = 6;
+    let elevAlign = 'left';
+    let elevExtraX = 0;
+    let elevExtraY = 0;
+    let showDevArrows = true;
+    let showP2p3d = true;
+    let showP2pDiag3d = true;
+    let showColHeight3d = true;
+    let colHShift = 0;
+    let diagPos = 0.73;
+    let diagShift = 0;
+
+    let rows = [];
+    let p2pPairs = [];
+    let colHeightPairs = [];
+
+    let yaw = -0.62;
+    let pitch = 0.35;
+    let dragging = false;
+    let lastX = 0;
+    let lastY = 0;
+
+    function dist3D(a, b) {
+      if (!a || !b) return 0;
+      return Math.hypot(
+        (Number(b.x) || 0) - (Number(a.x) || 0),
+        (Number(b.y) || 0) - (Number(a.y) || 0),
+        (Number(b.z) || 0) - (Number(a.z) || 0)
+      );
+    }
+
+    function getActiveIds() {
+      const seen = new Set();
+      const ordered = [];
+      rows.forEach(r => {
+        if (r.leg && DESIGN_COORDS[r.leg] && !seen.has(r.leg)) {
+          seen.add(r.leg);
+          ordered.push(r.leg);
+        }
+      });
+      return ordered.length > 0 ? ordered : Object.keys(DESIGN_COORDS);
+    }
+
+    function rebuildScaledNodes() {
+      const ids = getActiveIds();
+      if (!ids.length) return;
+
+      let minX = Infinity, maxX = -Infinity;
+      let minY = Infinity, maxY = -Infinity;
+      let minZ = Infinity, maxZ = -Infinity;
+
+      ids.forEach(id => {
+        const p = DESIGN_COORDS[id];
+        if (p.x < minX) minX = p.x;
+        if (p.x > maxX) maxX = p.x;
+        if (p.y < minY) minY = p.y;
+        if (p.y > maxY) maxY = p.y;
+        if (p.z < minZ) minZ = p.z;
+        if (p.z > maxZ) maxZ = p.z;
+      });
+
+      const midX = (minX + maxX) / 2;
+      const midY = (minY + maxY) / 2;
+      const midZ = (minZ + maxZ) / 2;
+
+      const spanX = Math.max(1e-6, maxX - minX);
+      const spanY = Math.max(1e-6, maxY - minY);
+      const spanZ = Math.max(1e-6, maxZ - minZ);
+
+      const targetSpanX = 260;
+      const targetSpanY = 200;
+      const targetSpanZ = 240;
+
+      const sx = targetSpanX / spanX;
+      const sy = targetSpanY / spanY;
+      const sz = maxZ - minZ < 1e-6 ? 1 : targetSpanZ / spanZ;
+
+      const nextNodes = {};
+      ids.forEach(id => {
+        const p = DESIGN_COORDS[id];
+        nextNodes[id] = {
+          x: (p.x - midX) * sx,
+          y: (p.y - midY) * sy,
+          z: (p.z - midZ) * sz
+        };
+      });
+      NODES = nextNodes;
+    }
+
+    function getLevelGroups() {
+      const ids = Object.keys(NODES);
+      if (!ids.length) return { botIds: [], topIds: [], hasTwoLevels: false };
+
+      const sortedByZ = [...ids].sort((a, b) => NODES[a].z - NODES[b].z);
+      const zMin = NODES[sortedByZ[0]].z;
+      const zMax = NODES[sortedByZ[sortedByZ.length - 1]].z;
+      const hasTwoLevels = (zMax - zMin) > 1e-3;
+
+      let botIds = [];
+      let topIds = [];
+
+      if (hasTwoLevels) {
+        const zMid = (zMin + zMax) / 2;
+        botIds = ids.filter(id => NODES[id].z <= zMid);
+        topIds = ids.filter(id => NODES[id].z > zMid);
+        if (!botIds.length || !topIds.length) {
+          const half = Math.ceil(ids.length / 2);
+          botIds = sortedByZ.slice(0, half);
+          topIds = sortedByZ.slice(half);
+        }
+      } else {
+        botIds = [...ids];
+      }
+
+      function sortRing(groupIds) {
+        if (groupIds.length <= 2) return groupIds;
+        let cx = 0, cy = 0;
+        groupIds.forEach(id => {
+          cx += NODES[id].x;
+          cy += NODES[id].y;
+        });
+        cx /= groupIds.length;
+        cy /= groupIds.length;
+        return [...groupIds].sort((a, b) => {
+          const angA = Math.atan2(NODES[a].y - cy, NODES[a].x - cx);
+          const angB = Math.atan2(NODES[b].y - cy, NODES[b].x - cx);
+          return angA - angB;
+        });
+      }
+
+      return {
+        botIds: sortRing(botIds),
+        topIds: sortRing(topIds),
+        hasTwoLevels
+      };
+    }
+
+    function buildDynamicJacketMembers() {
+      const { botIds: ringBot, topIds: ringTop, hasTwoLevels } = getLevelGroups();
+      if (ringBot.length < 2) return [];
+
+      const members = [];
+
+      function addRingEdges(ring) {
+        const n = ring.length;
+        if (n < 2) return;
+        for (let i = 0; i < n; i++) {
+          members.push([ring[i], ring[(i + 1) % n], JACKET_COLOR, 2.2]);
+        }
+      }
+
+      addRingEdges(ringBot);
+      if (hasTwoLevels) {
+        addRingEdges(ringTop);
+
+        const nBot = ringBot.length;
+        const nTop = ringTop.length;
+        const pairedTop = [];
+
+        for (let i = 0; i < nBot; i++) {
+          const bId = ringBot[i];
+          let bestTop = ringTop[i % nTop];
+          let bestDist = Infinity;
+          for (let j = 0; j < nTop; j++) {
+            const tId = ringTop[j];
+            const d = Math.hypot(NODES[bId].x - NODES[tId].x, NODES[bId].y - NODES[tId].y);
+            if (d < bestDist) {
+              bestDist = d;
+              bestTop = tId;
+            }
+          }
+          pairedTop.push(bestTop);
+          members.push([bId, bestTop, JACKET_COLOR, 2.6]);
+        }
+
+        for (let i = 0; i < nBot; i++) {
+          const nextIdx = (i + 1) % nBot;
+          const b1 = ringBot[i];
+          const b2 = ringBot[nextIdx];
+          const t1 = pairedTop[i];
+          const t2 = pairedTop[nextIdx];
+          if (b1 !== t2) members.push([b1, t2, JACKET_BRACING_COLOR, 1.5]);
+          if (b2 !== t1 && nBot > 2) members.push([b2, t1, JACKET_BRACING_COLOR, 1.4]);
+        }
+      }
+
+      return members;
+    }
+
+    function buildLevelP2pAnnotations() {
+      if (!showP2p3d && !showP2pDiag3d) return [];
+      const { botIds, topIds, hasTwoLevels } = getLevelGroups();
+      const levels = [botIds];
+      if (hasTwoLevels && topIds.length >= 2) levels.push(topIds);
+
+      const items = [];
+      levels.forEach(ring => {
+        const n = ring.length;
+        if (n < 2) return;
+
+        if (showP2p3d) {
+          for (let i = 0; i < n; i++) {
+            const a = ring[i];
+            const b = ring[(i + 1) % n];
+            items.push({ from: a, to: b, isDiagonal: false, tPos: 0.50, normOffset: 0 });
+          }
+        }
+
+        if (showP2pDiag3d && n >= 4) {
+          const half = Math.floor(n / 2);
+          for (let i = 0; i < half; i++) {
+            const a = ring[i];
+            const b = ring[i + half];
+            const tPos = diagPos;
+            const normOffset = i % 2 === 0 ? diagShift : -diagShift;
+            items.push({ from: a, to: b, isDiagonal: true, tPos, normOffset });
+          }
+        }
+      });
+
+      return items;
+    }
+
+    function getBaseIdOffset(id, cx, cy) {
+      const n = NODES[id];
+      const zVals = Object.values(NODES).map(p => p.z);
+      const zMin = Math.min(...zVals);
+      const zMax = Math.max(...zVals);
+      const isTop = (zMax - zMin) > 1e-3 && n && n.z >= (zMin + zMax) / 2;
+
+      let dirX = n && n.x >= 0 ? 1 : -1;
+      if (cx !== undefined && cy !== undefined && n) {
+        const p = project(n.x, n.y, n.z, cx, cy);
+        const rx = p.sx - cx;
+        if (Math.abs(rx) > 8) dirX = rx >= 0 ? 1 : -1;
+      }
+
+      return {
+        ox: dirX * 42,
+        oy: isTop ? -44 : 42,
+        isTop,
+        dirX
+      };
+    }
+
+    function getDistinctElevLegMap() {
+      const ids = getActiveIds();
+      const map = new Map();
+      if (!ids.length) return map;
+
+      const entries = ids.map(id => ({
+        id,
+        elev: DESIGN_COORDS[id] ? Number(DESIGN_COORDS[id].z) : 0
+      }));
+      const sorted = [...entries].sort((a, b) => a.elev - b.elev);
+      const bottomItem = sorted[0];
+      const topItem = sorted[sorted.length - 1];
+
+      map.set(bottomItem.id, {
+        elev: bottomItem.elev,
+        label: `EL. ${bottomItem.elev.toFixed(3)}`,
+        isUpper: false
+      });
+
+      if (Math.abs(topItem.elev - bottomItem.elev) > 1e-6 && topItem.id !== bottomItem.id) {
+        map.set(topItem.id, {
+          elev: topItem.elev,
+          label: `EL. ${topItem.elev.toFixed(3)}`,
+          isUpper: true
+        });
+      }
+
+      return map;
+    }
+
+    function makeTextBox(ctx, text, x, y, font, align) {
+      ctx.save();
+      ctx.font = font;
+      const w = ctx.measureText(text).width;
+      ctx.restore();
+      let bx = x;
+      if (align === 'right') bx = x - w;
+      else if (align === 'center') bx = x - w / 2;
+      return { x: bx - 3, y: y - 10, w: w + 6, h: 15 };
+    }
+
+    function boxesOverlap(a, b, pad = 3) {
+      return !(
+        a.x + a.w + pad < b.x ||
+        b.x + b.w + pad < a.x ||
+        a.y + a.h + pad < b.y ||
+        b.y + b.h + pad < a.y
+      );
+    }
+
+    function resolveIdAndElevPlacement(ctx, id, p, cx, cy, elevInfo, blockedBoxes) {
+      const base = getBaseIdOffset(id, cx, cy);
+      const sx = base.dirX;
+      const sy = base.isTop ? -1 : 1;
+
+      const candidates = [
+        { ox: base.ox, oy: base.oy },
+        { ox: sx * 58, oy: sy * 42 },
+        { ox: sx * 42, oy: sy * 62 },
+        { ox: -sx * 46, oy: sy * 44 },
+        { ox: sx * 74, oy: sy * 24 },
+        { ox: sx * 54, oy: sy * 78 },
+        { ox: -sx * 64, oy: sy * 60 },
+        { ox: 0, oy: sy * 54 },
+        { ox: sx * 86, oy: sy * 56 }
+      ];
+
+      function buildLayout(ox, oy) {
+        const lx = p.sx + ox;
+        const ly = p.sy + oy;
+        const lineEndY = oy < 0 ? ly + 6 : ly - 10;
+        const idBox = makeTextBox(ctx, id, lx, ly + 3, 'bold 11px Arial', elevAlign);
+
+        let elevLayout = null;
+        if (elevInfo) {
+          const elx = lx + elevExtraX;
+          const ely = elevInfo.isUpper ? (ly - 13 + elevExtraY) : (ly + 13 + elevExtraY);
+          const elevBox = makeTextBox(ctx, elevInfo.label, elx, ely + 3, 'bold 11px Arial', elevAlign);
+          elevLayout = {
+            label: elevInfo.label,
+            elx,
+            ely,
+            box: elevBox
+          };
+        }
+
+        return { id, p, lx, ly, lineEndY, idBox, elevLayout };
+      }
+
+      for (const cand of candidates) {
+        const layout = buildLayout(cand.ox, cand.oy);
+        const hitId = blockedBoxes.some(b => boxesOverlap(layout.idBox, b, 3));
+        const hitElev = layout.elevLayout
+          ? blockedBoxes.some(b => boxesOverlap(layout.elevLayout.box, b, 3))
+          : false;
+        if (!hitId && !hitElev) {
+          return layout;
+        }
+      }
+
+      return buildLayout(base.ox, base.oy);
+    }
+
+    function roundInt(v) {
+      return Math.round(Number(v) || 0);
+    }
+
+    function absIntText(v) {
+      return String(Math.abs(roundInt(v)));
+    }
+
+    function formatSignedDevMm(v) {
+      const iv = roundInt(v);
+      if (iv === 0) return '(±0)';
+      if (iv > 0) return `(+${iv})`;
+      return `(${iv})`;
+    }
+
+    function normalizeStage(st) {
+      const s = String(st || '').trim().toLowerCase();
+      if (s === 'fit-up' || s === 'fit up') return 'Fit-Up';
+      if (s === 'welded') return 'WELDED';
+      return 'PENDING';
+    }
+
+    function evalCompliance(absVal, stage, tolLimit) {
+      const s = String(stage || '').trim();
+      if (!s || s === '-' || s === 'PENDING' || tolLimit === '' || isNaN(Number(tolLimit))) {
+        return 'PENDING';
+      }
+      const tol = Number(tolLimit);
+      const val = Math.abs(Number(absVal) || 0);
+      if (val <= tol) return 'ACCEPTABLE';
+      if (val <= tol * 2.5) return 'MODERATE OOT';
+      return 'CRITICAL OOT';
+    }
+
+    function evalFieldInstruction(status, stage) {
+      const stgLower = String(stage || '').trim().toLowerCase();
+      if (status === 'PENDING') {
+        return '[Lead DC & Structural Eng] Pending stage/survey verification; hold final sign-off.';
+      }
+      if (status === 'ACCEPTABLE') {
+        if (stgLower === 'fit-up') {
+          return '[Lead DC: Fit-Up OK | Struct Eng: Released for Welding] Proceed to welding lock.';
+        }
+        return '[Lead DC: As-Built OK | Struct Eng: Approved] Joint within tolerance; proceed to next stage.';
+      }
+      if (status === 'MODERATE OOT') {
+        if (stgLower === 'fit-up') {
+          return '[Lead DC: Hold Welding & Pull | Struct Eng: Verify Rigging] Re-align with jack/chain block & re-shoot.';
+        }
+        return '[Lead DC: Hold Next Fit-Up | Struct Eng: Engineering Review] Do not proceed; evaluate heat straightening/disposition.';
+      }
+      return '[Lead DC: STOP WORK & Tag Joint | Struct Eng: NCR / Disposition Req.] Secure temporary support; no mechanical pulling.';
+    }
+
+    function statusClass(status) {
+      if (status === 'PENDING') return 'pend';
+      if (status === 'ACCEPTABLE') return 'ok';
+      if (status === 'MODERATE OOT') return 'mod';
+      return 'crit';
+    }
+
+    function resizeCanvas() {
+      const box = document.getElementById('canvasBox');
+      const cv = document.getElementById('scene');
+      const w = box.clientWidth || 1180;
+      const h = box.clientHeight || 560;
+      if (cv.width !== w || cv.height !== h) {
+        cv.width = w;
+        cv.height = h;
+      }
+    }
+
+    function project(x, y, z, cx, cy) {
+      const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+      const cosP = Math.cos(pitch), sinP = Math.sin(pitch);
+      const x1 = x * cosY - y * sinY;
+      const y1 = x * sinY + y * cosY;
+      const y2 = y1 * cosP - z * sinP;
+      const z2 = y1 * sinP + z * cosP;
+      return {
+        sx: cx + x1,
+        sy: cy - z2 + y2 * 0.42
+      };
+    }
+
+    function clipSegmentOutsideRect(p1, p2, rx, ry, rw, rh) {
+      let t0 = 0, t1 = 1;
+      const dx = p2.sx - p1.sx;
+      const dy = p2.sy - p1.sy;
+      const checks = [
+        [-dx, p1.sx - rx],
+        [dx, (rx + rw) - p1.sx],
+        [-dy, p1.sy - ry],
+        [dy, (ry + rh) - p1.sy]
+      ];
+      for (const [p, q] of checks) {
+        if (Math.abs(p) < 1e-9) {
+          if (q < 0) return [[p1, p2]];
+        } else {
+          const r = q / p;
+          if (p < 0) {
+            if (r > t1) return [[p1, p2]];
+            if (r > t0) t0 = r;
+          } else {
+            if (r < t0) return [[p1, p2]];
+            if (r < t1) t1 = r;
+          }
+        }
+      }
+      if (t0 > t1) return [[p1, p2]];
+      const out = [];
+      if (t0 > 0) {
+        out.push([p1, { sx: p1.sx + t0 * dx, sy: p1.sy + t0 * dy }]);
+      }
+      if (t1 < 1) {
+        out.push([{ sx: p1.sx + t1 * dx, sy: p1.sy + t1 * dy }, p2]);
+      }
+      return out;
+    }
+
+    function drawSegmentWithEraseBoxes(ctx, p1, p2, color, width, eraseBoxes) {
+      let pieces = [[p1, p2]];
+      for (const box of eraseBoxes) {
+        const nextPieces = [];
+        for (const [a, b] of pieces) {
+          const clipped = clipSegmentOutsideRect(a, b, box.x, box.y, box.w, box.h);
+          nextPieces.push(...clipped);
+        }
+        pieces = nextPieces;
+      }
+
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      for (const [a, b] of pieces) {
+        ctx.beginPath();
+        ctx.moveTo(a.sx, a.sy);
+        ctx.lineTo(b.sx, b.sy);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawBlueArrow(ctx, pStart, pEnd) {
+      ctx.save();
+      ctx.strokeStyle = ARROW_BLUE;
+      ctx.fillStyle = ARROW_BLUE;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(pStart.sx, pStart.sy);
+      ctx.lineTo(pEnd.sx, pEnd.sy);
+      ctx.stroke();
+
+      const ang = Math.atan2(pEnd.sy - pStart.sy, pEnd.sx - pStart.sx);
+      const head = 6.5;
+      ctx.beginPath();
+      ctx.moveTo(pEnd.sx, pEnd.sy);
+      ctx.lineTo(pEnd.sx - head * Math.cos(ang - 0.45), pEnd.sy - head * Math.sin(ang - 0.45));
+      ctx.lineTo(pEnd.sx - head * Math.cos(ang + 0.45), pEnd.sy - head * Math.sin(ang + 0.45));
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function makeCoordLabelPlacement(ctx, absText, coordPt, align = 'center', yShiftPx = 4) {
+      ctx.save();
+      ctx.font = DEV_FONT;
+      const w = ctx.measureText(absText).width;
+      const h = 16;
+      const tx = coordPt.sx;
+      const ty = coordPt.sy + yShiftPx;
+
+      let bx = tx;
+      if (align === 'right') bx = tx - w;
+      else if (align === 'center') bx = tx - w / 2;
+      const by = ty - h + 3;
+
+      ctx.restore();
+      return {
+        tx,
+        ty,
+        align,
+        box: { x: bx - 3, y: by - 1, w: w + 6, h: h + 2 }
+      };
+    }
+
+    function drawAlignedSegmentLabel(ctx, pA, pB, tPos, normOffset, topText, botText, font, textColor) {
+      const vx = pB.sx - pA.sx;
+      const vy = pB.sy - pA.sy;
+      const len = Math.hypot(vx, vy) || 1;
+      const nx = -vy / len;
+      const ny = vx / len;
+
+      const mx = pA.sx + vx * tPos + nx * normOffset;
+      const my = pA.sy + vy * tPos + ny * normOffset;
+
+      let angle = Math.atan2(vy, vx);
+      if (angle > Math.PI / 2 || angle < -Math.PI / 2) {
+        angle += Math.PI;
+      }
+
+      ctx.save();
+      ctx.font = font;
+      const wTop = ctx.measureText(topText).width;
+      const wBot = ctx.measureText(botText).width;
+      const maxW = Math.max(wTop, wBot);
+
+      ctx.translate(mx, my);
+      ctx.rotate(angle);
+      ctx.textAlign = 'center';
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+      ctx.fillRect(-wTop / 2 - 2, -16, wTop + 4, 13);
+      ctx.fillRect(-wBot / 2 - 2, 3, wBot + 4, 13);
+
+      ctx.fillStyle = textColor;
+      ctx.textBaseline = 'bottom';
+      ctx.fillText(topText, 0, -3);
+
+      ctx.textBaseline = 'top';
+      ctx.fillText(botText, 0, 3);
+      ctx.restore();
+
+      const cosA = Math.abs(Math.cos(angle));
+      const sinA = Math.abs(Math.sin(angle));
+      const halfW = maxW / 2 + 4;
+      const halfH = 18;
+      return {
+        x: mx - (halfW * cosA + halfH * sinA),
+        y: my - (halfW * sinA + halfH * cosA),
+        w: (halfW * cosA + halfH * sinA) * 2,
+        h: (halfW * sinA + halfH * cosA) * 2
+      };
+    }
+
+    function drawColumnHeight3dLabel(ctx, pFrom, pTo, topText, botText) {
+      return drawAlignedSegmentLabel(
+        ctx,
+        pFrom,
+        pTo,
+        0.50,
+        colHShift,
+        topText,
+        botText,
+        COL_H_FONT,
+        COL_H_TEAL
+      );
+    }
+
+    function drawScene() {
+      resizeCanvas();
+      rebuildScaledNodes();
+      const cv = document.getElementById('scene');
+      const ctx = cv.getContext('2d');
+      const cx = cv.width / 2;
+      const cy = cv.height / 2 + 8;
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, cv.width, cv.height);
+
+      const fallbackNode = { x: 0, y: 0, z: 0 };
+      const devLabelItems = [];
+
+      if (showDevArrows) {
+        rows.forEach(r => {
+          const n = NODES[r.leg] || fallbackNode;
+          const p0 = project(n.x, n.y, n.z, cx, cy);
+          const dx = roundInt(r.dx);
+          const dy = roundInt(r.dy);
+          const dz = roundInt(r.dz);
+          const absX = absIntText(dx);
+          const absY = absIntText(dy);
+          const absZ = absIntText(dz);
+
+          if (dx < 0) {
+            const pw = project(n.x - UNIT_ARROW_LEN, n.y, n.z, cx, cy);
+            const lxPt = project(n.x - LABEL_DIST, n.y, n.z, cx, cy);
+            devLabelItems.push({
+              absText: absX,
+              pStart: p0,
+              pEnd: pw,
+              place: makeCoordLabelPlacement(ctx, absX, lxPt, 'center', 4)
+            });
+          } else if (dx > 0) {
+            const pe = project(n.x + UNIT_ARROW_LEN, n.y, n.z, cx, cy);
+            const lxPt = project(n.x + LABEL_DIST, n.y, n.z, cx, cy);
+            devLabelItems.push({
+              absText: absX,
+              pStart: p0,
+              pEnd: pe,
+              place: makeCoordLabelPlacement(ctx, absX, lxPt, 'center', 4)
+            });
+          } else {
+            const pw = project(n.x - UNIT_ARROW_LEN, n.y, n.z, cx, cy);
+            const pe = project(n.x + UNIT_ARROW_LEN, n.y, n.z, cx, cy);
+            const lxPt = project(n.x + LABEL_DIST, n.y, n.z, cx, cy);
+            devLabelItems.push({
+              absText: absX,
+              pStart: p0,
+              pEnd: pw,
+              extraEnd: pe,
+              place: makeCoordLabelPlacement(ctx, absX, lxPt, 'center', 4)
+            });
+          }
+
+          if (dy < 0) {
+            const ps = project(n.x, n.y - UNIT_ARROW_LEN, n.z, cx, cy);
+            const lyPt = project(n.x, n.y - LABEL_DIST, n.z, cx, cy);
+            devLabelItems.push({
+              absText: absY,
+              pStart: p0,
+              pEnd: ps,
+              place: makeCoordLabelPlacement(ctx, absY, lyPt, 'center', 4)
+            });
+          } else if (dy > 0) {
+            const pn = project(n.x, n.y + UNIT_ARROW_LEN, n.z, cx, cy);
+            const lyPt = project(n.x, n.y + LABEL_DIST, n.z, cx, cy);
+            devLabelItems.push({
+              absText: absY,
+              pStart: p0,
+              pEnd: pn,
+              place: makeCoordLabelPlacement(ctx, absY, lyPt, 'center', 4)
+            });
+          } else {
+            const ps = project(n.x, n.y - UNIT_ARROW_LEN, n.z, cx, cy);
+            const pn = project(n.x, n.y + UNIT_ARROW_LEN, n.z, cx, cy);
+            const lyPt = project(n.x, n.y + LABEL_DIST, n.z, cx, cy);
+            devLabelItems.push({
+              absText: absY,
+              pStart: p0,
+              pEnd: ps,
+              extraEnd: pn,
+              place: makeCoordLabelPlacement(ctx, absY, lyPt, 'center', 4)
+            });
+          }
+
+          if (dz < 0) {
+            const pd = project(n.x, n.y, n.z - UNIT_ARROW_LEN, cx, cy);
+            const lzPt = project(n.x, n.y, n.z - LABEL_DIST, cx, cy);
+            devLabelItems.push({
+              absText: absZ,
+              pStart: p0,
+              pEnd: pd,
+              place: makeCoordLabelPlacement(ctx, absZ, lzPt, 'center', 4)
+            });
+          } else if (dz > 0) {
+            const pu = project(n.x, n.y, n.z + UNIT_ARROW_LEN, cx, cy);
+            const lzPt = project(n.x, n.y, n.z + LABEL_DIST, cx, cy);
+            devLabelItems.push({
+              absText: absZ,
+              pStart: p0,
+              pEnd: pu,
+              place: makeCoordLabelPlacement(ctx, absZ, lzPt, 'center', 4)
+            });
+          } else {
+            const pd = project(n.x, n.y, n.z - UNIT_ARROW_LEN, cx, cy);
+            const pu = project(n.x, n.y, n.z + UNIT_ARROW_LEN, cx, cy);
+            const lzPt = project(n.x, n.y, n.z + LABEL_DIST, cx, cy);
+            devLabelItems.push({
+              absText: absZ,
+              pStart: p0,
+              pEnd: pd,
+              extraEnd: pu,
+              place: makeCoordLabelPlacement(ctx, absZ, lzPt, 'center', 4)
+            });
+          }
+        });
+      }
+
+      const eraseBoxes = devLabelItems.map(item => item.place.box);
+      const jacketMembers = buildDynamicJacketMembers();
+      const labelBoxes = [];
+
+      // 1. Gambar member struktur jacket
+      jacketMembers.forEach(([a, b, col, w]) => {
+        if (!NODES[a] || !NODES[b]) return;
+        const pa = project(NODES[a].x, NODES[a].y, NODES[a].z, cx, cy);
+        const pb = project(NODES[b].x, NODES[b].y, NODES[b].z, cx, cy);
+        drawSegmentWithEraseBoxes(ctx, pa, pb, col, w, eraseBoxes);
+      });
+
+      // 2. Gambar garis diagonal biru (bila Show P2P Diag 3D aktif) & label P2P 3D
+      const p2p3dItems = buildLevelP2pAnnotations();
+      p2p3dItems.forEach(item => {
+        const nA = NODES[item.from];
+        const nB = NODES[item.to];
+        if (!nA || !nB) return;
+
+        const pA = project(nA.x, nA.y, nA.z, cx, cy);
+        const pB = project(nB.x, nB.y, nB.z, cx, cy);
+
+        if (item.isDiagonal && showP2pDiag3d) {
+          drawSegmentWithEraseBoxes(ctx, pA, pB, DIAG_BLUE, 1.15, eraseBoxes);
+        }
+
+        const actDist = dist3D(ACTUAL_COORDS[item.from], ACTUAL_COORDS[item.to]);
+        const desDist = dist3D(DESIGN_COORDS[item.from], DESIGN_COORDS[item.to]);
+        const devMm = (actDist - desDist) * 1000;
+
+        const topStr = `[${desDist.toFixed(3)}]`;
+        const botStr = `(${actDist.toFixed(3)}) ${formatSignedDevMm(devMm)}`;
+
+        let segStart = pA;
+        let segEnd = pB;
+        if (item.isDiagonal && pB.sx < pA.sx) {
+          segStart = pB;
+          segEnd = pA;
+        }
+
+        const box = drawAlignedSegmentLabel(
+          ctx,
+          segStart,
+          segEnd,
+          item.tPos,
+          item.normOffset,
+          topStr,
+          botStr,
+          P2P_FONT,
+          '#111827'
+        );
+        labelBoxes.push(box);
+      });
+
+      // 3. Gambar label tinggi kolom sejajar garis leg masing-masing (1A -> 1AT, dll.)
+      if (showColHeight3d && colHeightPairs.length > 0) {
+        colHeightPairs.forEach(item => {
+          const nFrom = NODES[item.from];
+          const nTo = NODES[item.to];
+          if (!nFrom || !nTo) return;
+
+          const pFrom = project(nFrom.x, nFrom.y, nFrom.z, cx, cy);
+          const pTo = project(nTo.x, nTo.y, nTo.z, cx, cy);
+
+          const actH = Math.abs((Number(ACTUAL_COORDS[item.to]?.z) || 0) - (Number(ACTUAL_COORDS[item.from]?.z) || 0));
+          const desH = Math.abs((Number(DESIGN_COORDS[item.to]?.z) || 0) - (Number(DESIGN_COORDS[item.from]?.z) || 0));
+          const devMm = (actH - desH) * 1000;
+
+          const topStr = `[${desH.toFixed(3)}]`;
+          const botStr = `(${actH.toFixed(3)}) ${formatSignedDevMm(devMm)}`;
+
+          const box = drawColumnHeight3dLabel(ctx, pFrom, pTo, topStr, botStr);
+          labelBoxes.push(box);
+        });
+      }
+
+      // 4. Gambar panah biru deviasi XYZ & angka deviasi hitam
+      if (showDevArrows) {
+        devLabelItems.forEach(item => {
+          drawBlueArrow(ctx, item.pStart, item.pEnd);
+          if (item.extraEnd) {
+            drawBlueArrow(ctx, item.pStart, item.extraEnd);
+          }
+
+          ctx.save();
+          ctx.clearRect(item.place.box.x, item.place.box.y, item.place.box.w, item.place.box.h);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(item.place.box.x, item.place.box.y, item.place.box.w, item.place.box.h);
+
+          ctx.font = DEV_FONT;
+          ctx.fillStyle = DEV_BLACK;
+          ctx.textAlign = item.place.align;
+          ctx.fillText(item.absText, item.place.tx, item.place.ty);
+          ctx.restore();
+        });
+      }
+
+      // 5. Hitung posisi ID + garis penghubung + Elevasi yang bergeser otomatis menghindari label lain
+      const elevMap = getDistinctElevLegMap();
+      const blockedForIdElev = [...labelBoxes, ...eraseBoxes];
+      const resolvedIdElevList = [];
+
+      Object.entries(NODES).forEach(([id, pt]) => {
+        const p = project(pt.x, pt.y, pt.z, cx, cy);
+        const elevInfo = elevMap.get(id) || null;
+        const resolved = resolveIdAndElevPlacement(ctx, id, p, cx, cy, elevInfo, blockedForIdElev);
+
+        blockedForIdElev.push(resolved.idBox);
+        if (resolved.elevLayout) {
+          blockedForIdElev.push(resolved.elevLayout.box);
+        }
+        resolvedIdElevList.push(resolved);
+      });
+
+      resolvedIdElevList.forEach((item) => {
+        ctx.fillStyle = ID_GREEN;
+        ctx.beginPath();
+        ctx.arc(item.p.sx, item.p.sy, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        drawSegmentWithEraseBoxes(
+          ctx,
+          item.p,
+          { sx: item.lx, sy: item.lineEndY },
+          ID_GREEN,
+          1.15,
+          eraseBoxes
+        );
+
+        ctx.save();
+        ctx.font = 'bold 11px Arial';
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+        ctx.fillRect(item.idBox.x, item.idBox.y, item.idBox.w, item.idBox.h);
+        ctx.fillStyle = ID_GREEN;
+        ctx.textAlign = elevAlign;
+        ctx.fillText(item.id, item.lx, item.ly + 3);
+        ctx.restore();
+
+        if (item.elevLayout) {
+          ctx.save();
+          ctx.font = 'bold 11px Arial';
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+          ctx.fillRect(
+            item.elevLayout.box.x,
+            item.elevLayout.box.y,
+            item.elevLayout.box.w,
+            item.elevLayout.box.h
+          );
+          ctx.fillStyle = ELEV_NAVY;
+          ctx.textAlign = elevAlign;
+          ctx.fillText(item.elevLayout.label, item.elevLayout.elx, item.elevLayout.ely + 3);
+          ctx.restore();
+        }
+      });
+    }
+
+    function renderStageSelect(currentStage, onChangeFn) {
+      const sel = document.createElement('select');
+      sel.className = 'stage-sel';
+      ['Fit-Up', 'WELDED', 'PENDING'].forEach(opt => {
+        const o = document.createElement('option');
+        o.value = opt;
+        o.textContent = opt;
+        if (normalizeStage(currentStage) === opt) o.selected = true;
+        sel.appendChild(o);
+      });
+      sel.addEventListener('change', (e) => onChangeFn(e.target.value));
+      return sel;
+    }
+
+    function renderProjTable() {
+      const tbody = document.getElementById('projBody');
+      tbody.innerHTML = '';
+
+      rows.forEach((r) => {
+        const tr = document.createElement('tr');
+
+        const tdLeg = document.createElement('td');
+        tdLeg.textContent = r.leg;
+        tdLeg.style.fontWeight = '700';
+        tr.appendChild(tdLeg);
+
+        ['dx', 'dy', 'dz'].forEach(axis => {
+          const td = document.createElement('td');
+          td.contentEditable = 'true';
+          td.textContent = roundInt(r[axis]);
+          td.addEventListener('blur', () => {
+            const parsed = Number(td.textContent.trim());
+            r[axis] = isNaN(parsed) ? 0 : roundInt(parsed);
+            if (ACTUAL_COORDS[r.leg] && DESIGN_COORDS[r.leg]) {
+              if (axis === 'dx') ACTUAL_COORDS[r.leg].x = DESIGN_COORDS[r.leg].x + r.dx / 1000;
+              if (axis === 'dy') ACTUAL_COORDS[r.leg].y = DESIGN_COORDS[r.leg].y + r.dy / 1000;
+              if (axis === 'dz') ACTUAL_COORDS[r.leg].z = DESIGN_COORDS[r.leg].z + r.dz / 1000;
+            }
+            renderAll();
+          });
+          tr.appendChild(td);
+        });
+
+        const tdStage = document.createElement('td');
+        tdStage.appendChild(renderStageSelect(r.stage, (val) => {
+          r.stage = val;
+          renderAll();
+        }));
+        tr.appendChild(tdStage);
+
+        const maxDev = Math.max(Math.abs(roundInt(r.dx)), Math.abs(roundInt(r.dy)), Math.abs(roundInt(r.dz)));
+        const status = evalCompliance(maxDev, r.stage, tolProj);
+
+        const tdStatus = document.createElement('td');
+        tdStatus.textContent = status;
+        tdStatus.className = statusClass(status);
+        tr.appendChild(tdStatus);
+
+        const tdInst = document.createElement('td');
+        tdInst.textContent = evalFieldInstruction(status, r.stage);
+        tdInst.style.textAlign = 'left';
+        tr.appendChild(tdInst);
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderP2pTable() {
+      const tbody = document.getElementById('p2pBody');
+      tbody.innerHTML = '';
+
+      p2pPairs.forEach((pair) => {
+        const tr = document.createElement('tr');
+        const actA = ACTUAL_COORDS[pair.from];
+        const actB = ACTUAL_COORDS[pair.to];
+        const desA = DESIGN_COORDS[pair.from];
+        const desB = DESIGN_COORDS[pair.to];
+
+        const actDistM = dist3D(actA, actB);
+        const desDistM = dist3D(desA, desB);
+        const devMmInt = roundInt((actDistM - desDistM) * 1000);
+        const status = evalCompliance(Math.abs(devMmInt), pair.stage, tolP2p);
+
+        const cells = [
+          pair.from,
+          pair.to,
+          actDistM.toFixed(3),
+          desDistM.toFixed(3),
+          String(devMmInt)
+        ];
+
+        cells.forEach((val, i) => {
+          const td = document.createElement('td');
+          td.textContent = val;
+          if (i < 2) td.style.fontWeight = '700';
+          tr.appendChild(td);
+        });
+
+        const tdStage = document.createElement('td');
+        tdStage.appendChild(renderStageSelect(pair.stage, (val) => {
+          pair.stage = val;
+          renderAll();
+        }));
+        tr.appendChild(tdStage);
+
+        const tdStatus = document.createElement('td');
+        tdStatus.textContent = status;
+        tdStatus.className = statusClass(status);
+        tr.appendChild(tdStatus);
+
+        const tdInst = document.createElement('td');
+        tdInst.textContent = evalFieldInstruction(status, pair.stage);
+        tdInst.style.textAlign = 'left';
+        tr.appendChild(tdInst);
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderColHeightTable() {
+      const tbody = document.getElementById('colHeightBody');
+      tbody.innerHTML = '';
+
+      colHeightPairs.forEach((item) => {
+        const tr = document.createElement('tr');
+        const actA = ACTUAL_COORDS[item.from];
+        const actB = ACTUAL_COORDS[item.to];
+        const desA = DESIGN_COORDS[item.from];
+        const desB = DESIGN_COORDS[item.to];
+
+        const actHeightM = Math.abs((Number(actB?.z) || 0) - (Number(actA?.z) || 0));
+        const desHeightM = Math.abs((Number(desB?.z) || 0) - (Number(desA?.z) || 0));
+        const devMmInt = roundInt((actHeightM - desHeightM) * 1000);
+        const status = evalCompliance(Math.abs(devMmInt), item.stage, tolCol);
+
+        const tdSpan = document.createElement('td');
+        tdSpan.textContent = `${item.from} → ${item.to}`;
+        tdSpan.style.fontWeight = '700';
+        tr.appendChild(tdSpan);
+
+        const tdAct = document.createElement('td');
+        tdAct.textContent = actHeightM.toFixed(3);
+        tr.appendChild(tdAct);
+
+        const tdDes = document.createElement('td');
+        tdDes.textContent = desHeightM.toFixed(3);
+        tr.appendChild(tdDes);
+
+        const tdDev = document.createElement('td');
+        tdDev.textContent = String(devMmInt);
+        tr.appendChild(tdDev);
+
+        const tdStage = document.createElement('td');
+        tdStage.appendChild(renderStageSelect(item.stage, (val) => {
+          item.stage = val;
+          renderAll();
+        }));
+        tr.appendChild(tdStage);
+
+        const tdStatus = document.createElement('td');
+        tdStatus.textContent = status;
+        tdStatus.className = statusClass(status);
+        tr.appendChild(tdStatus);
+
+        const tdInst = document.createElement('td');
+        tdInst.textContent = evalFieldInstruction(status, item.stage);
+        tdInst.style.textAlign = 'left';
+        tr.appendChild(tdInst);
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderAll() {
+      drawScene();
+      renderProjTable();
+      renderP2pTable();
+      renderColHeightTable();
+    }
+
+    function rebuildColumnHeightPairs(ids) {
+      if (!ids || ids.length < 2) {
+        colHeightPairs = [];
+        return;
+      }
+
+      const byBase = new Map();
+      ids.forEach(id => {
+        const isTopSuffix = /T$/i.test(id);
+        const baseKey = id.replace(/T$/i, '');
+        if (!byBase.has(baseKey)) byBase.set(baseKey, { baseId: null, topId: null });
+        const entry = byBase.get(baseKey);
+        if (isTopSuffix) entry.topId = id;
+        else entry.baseId = id;
+      });
+
+      const pairs = [];
+      byBase.forEach((entry, baseKey) => {
+        if (entry.baseId && entry.topId) {
+          const zA = DESIGN_COORDS[entry.baseId]?.z ?? 0;
+          const zB = DESIGN_COORDS[entry.topId]?.z ?? 0;
+          const from = zA <= zB ? entry.baseId : entry.topId;
+          const to = zA <= zB ? entry.topId : entry.baseId;
+          const stg = rows.find(r => r.leg === to)?.stage || rows.find(r => r.leg === from)?.stage || 'WELDED';
+          pairs.push({ legKey: baseKey, from, to, stage: stg });
+        }
+      });
+
+      if (pairs.length > 0) {
+        colHeightPairs = pairs;
+        return;
+      }
+
+      const sorted = [...ids].sort((a, b) => (DESIGN_COORDS[a]?.z ?? 0) - (DESIGN_COORDS[b]?.z ?? 0));
+      const half = Math.floor(sorted.length / 2);
+      const fallback = [];
+      for (let i = 0; i < half; i++) {
+        const a = sorted[i];
+        let bestB = sorted[i + half];
+        let bestD = Infinity;
+        for (let j = half; j < sorted.length; j++) {
+          const cand = sorted[j];
+          const d = Math.hypot((DESIGN_COORDS[a]?.x ?? 0) - (DESIGN_COORDS[cand]?.x ?? 0), (DESIGN_COORDS[a]?.y ?? 0) - (DESIGN_COORDS[cand]?.y ?? 0));
+          if (d < bestD) {
+            bestD = d;
+            bestB = cand;
+          }
+        }
+        const stg = rows.find(r => r.leg === bestB)?.stage || rows.find(r => r.leg === a)?.stage || 'WELDED';
+        fallback.push({ legKey: a, from: a, to: bestB, stage: stg });
+      }
+      colHeightPairs = fallback;
+    }
+
+    function rebuildP2pPairs(ids) {
+      if (!ids || ids.length < 2) {
+        p2pPairs = [];
+        return;
+      }
+      const pairs = [];
+      for (let i = 0; i < ids.length; i++) {
+        for (let j = i + 1; j < ids.length; j++) {
+          const a = ids[i];
+          const b = ids[j];
+          const za = DESIGN_COORDS[a] ? DESIGN_COORDS[a].z : 0;
+          const zb = DESIGN_COORDS[b] ? DESIGN_COORDS[b].z : 0;
+          const sameElev = Math.abs(za - zb) < 1e-3;
+          const pairLeg = a.replace(/T$/i, '') === b.replace(/T$/i, '');
+          if (sameElev || pairLeg) {
+            const stg = rows.find(r => r.leg === a)?.stage || 'WELDED';
+            pairs.push({ from: a, to: b, stage: stg });
+          }
+        }
+      }
+      p2pPairs = pairs.slice(0, 16);
+    }
+
+    // Langsung mengganti seluruh isi textarea saat paste tanpa perlu hapus manual dulu
+    function handleDirectPaste(e) {
+      const clipboardData = e.clipboardData || window.clipboardData;
+      if (!clipboardData) return;
+      const text = clipboardData.getData('text/plain');
+      if (typeof text !== 'string') return;
+
+      e.preventDefault();
+      const box = document.getElementById('pasteBox');
+      box.value = text;
+      syncPaste();
+    }
+
+    function syncPaste() {
+      const raw = document.getElementById('pasteBox').value || '';
+      const statusEl = document.getElementById('pasteStatus');
+
+      // Reset data lama agar benar-benar digantikan oleh data terbaru
+      DESIGN_COORDS = {};
+      ACTUAL_COORDS = {};
+      LEG_ELEV = {};
+      NODES = {};
+      rows = [];
+      p2pPairs = [];
+      colHeightPairs = [];
+
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      if (!lines.length) {
+        renderAll();
+        statusEl.textContent = 'Cleared (no data).';
+        return;
+      }
+
+      const parsedRows = [];
+
+      lines.forEach(line => {
+        const cols = line.split('\t').map(c => c.trim());
+        if (cols.length < 9) return;
+        if (/^(target\s*elev|tz|calculated\s*actual)/i.test(cols[0])) return;
+
+        const legId = cols[1];
+        if (!legId || legId === 'T' || legId.length < 2) return;
+
+        const ax = Number(cols[2]);
+        const ay = Number(cols[3]);
+        const az = Number(cols[4]);
+        const bx = Number(cols[5]);
+        const by = Number(cols[6]);
+        const bz = Number(cols[7]);
+
+        if ([ax, ay, az, bx, by, bz].some(v => isNaN(v))) return;
+
+        ACTUAL_COORDS[legId] = { x: ax, y: ay, z: az };
+        DESIGN_COORDS[legId] = { x: bx, y: by, z: bz };
+        LEG_ELEV[legId] = bz;
+
+        const dxRaw = Number(cols[8]);
+        const dyRaw = Number(cols[10]);
+        const dzRaw = Number(cols[12]);
+
+        const dx = !isNaN(dxRaw) ? roundInt(dxRaw) : roundInt((ax - bx) * 1000);
+        const dy = !isNaN(dyRaw) ? roundInt(dyRaw) : roundInt((ay - by) * 1000);
+        const dz = !isNaN(dzRaw) ? roundInt(dzRaw) : roundInt((az - bz) * 1000);
+
+        const stageCandidate = [...cols].reverse().find(c => /^(welded|fit-?up|pending)$/i.test(c)) || 'WELDED';
+
+        parsedRows.push({
+          leg: legId,
+          dx,
+          dy,
+          dz,
+          stage: normalizeStage(stageCandidate)
+        });
+      });
+
+      if (parsedRows.length > 0) {
+        rows = parsedRows;
+        const ids = rows.map(r => r.leg);
+        rebuildP2pPairs(ids);
+        rebuildColumnHeightPairs(ids);
+        renderAll();
+        statusEl.textContent = `Replaced & synced ${parsedRows.length} leg row(s) (${ids.join(', ')}).`;
+      } else {
+        renderAll();
+        statusEl.textContent = 'No valid leg rows detected. Pastikan copy dari kolom TARGET ELEV sampai CONSTRUCTION STAGE.';
+      }
+    }
+
+    function buildExportRows(sep) {
+      const out = [];
+      out.push(['Leg ID', 'Dev X (mm)', 'Dev Y (mm)', 'Dev Z (mm)', 'Stage', 'Status'].join(sep));
+      rows.forEach(r => {
+        const maxDev = Math.max(Math.abs(roundInt(r.dx)), Math.abs(roundInt(r.dy)), Math.abs(roundInt(r.dz)));
+        const st = evalCompliance(maxDev, r.stage, tolProj);
+        out.push([r.leg, roundInt(r.dx), roundInt(r.dy), roundInt(r.dz), r.stage, st].join(sep));
+      });
+
+      if (colHeightPairs.length > 0) {
+        out.push('');
+        out.push(['Column Span', 'Actual Height (m)', 'Design Height (m)', 'Deviation (mm)', 'Stage', 'Status'].join(sep));
+        colHeightPairs.forEach(item => {
+          const actH = Math.abs((Number(ACTUAL_COORDS[item.to]?.z) || 0) - (Number(ACTUAL_COORDS[item.from]?.z) || 0));
+          const desH = Math.abs((Number(DESIGN_COORDS[item.to]?.z) || 0) - (Number(DESIGN_COORDS[item.from]?.z) || 0));
+          const devMm = roundInt((actH - desH) * 1000);
+          const st = evalCompliance(Math.abs(devMm), item.stage, tolCol);
+          out.push([`${item.from} -> ${item.to}`, actH.toFixed(3), desH.toFixed(3), devMm, item.stage, st].join(sep));
+        });
+      }
+      return out.join('\n');
+    }
+
+    function copyForSpreadsheet() {
+      const text = buildExportRows('\t');
+      navigator.clipboard?.writeText(text).then(() => {
+        document.getElementById('pasteStatus').textContent = 'Copied tab-separated rows (incl. Column Height Check) to clipboard.';
+      }).catch(() => {
+        document.getElementById('pasteStatus').textContent = 'Clipboard permission blocked; use Download CSV.';
+      });
+    }
+
+    function downloadSpreadsheetCSV() {
+      const csvText = buildExportRows(',');
+      const blob = new Blob([csvText], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'mpdc_3d_jacket_results.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadPNG() {
+      drawScene();
+      const cv = document.getElementById('scene');
+      const url = cv.toDataURL('image/png');
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'mpdc_3d_jacket.png';
+      a.click();
+    }
+
+    function stepRotate(dYaw, dPitch) {
+      yaw += dYaw;
+      pitch = Math.max(-1.3, Math.min(1.3, pitch + dPitch));
+      drawScene();
+    }
+
+    function toggleDevArrows(checked) {
+      showDevArrows = Boolean(checked);
+      drawScene();
+    }
+
+    function toggleP2p3d(checked) {
+      showP2p3d = Boolean(checked);
+      drawScene();
+    }
+
+    function toggleP2pDiag3d(checked) {
+      showP2pDiag3d = Boolean(checked);
+      drawScene();
+    }
+
+    function toggleColHeight3d(checked) {
+      showColHeight3d = Boolean(checked);
+      drawScene();
+    }
+
+    function updateColHShift(val) {
+      const num = Number(val);
+      if (isNaN(num)) return;
+      colHShift = num;
+      drawScene();
+    }
+
+    function updateDiagPos(val) {
+      const num = Number(val);
+      if (isNaN(num)) return;
+      diagPos = Math.max(0.20, Math.min(0.80, num));
+      drawScene();
+    }
+
+    function updateDiagShift(val) {
+      const num = Number(val);
+      if (isNaN(num)) return;
+      diagShift = num;
+      drawScene();
+    }
+
+    function updateTol(kind, val) {
+      const num = Number(val);
+      if (isNaN(num) || num < 0) return;
+      if (kind === 'proj') tolProj = num;
+      if (kind === 'p2p') tolP2p = num;
+      if (kind === 'col') tolCol = num;
+      renderProjTable();
+      renderP2pTable();
+      renderColHeightTable();
+    }
+
+    function updateElevAlign(val) {
+      elevAlign = val || 'left';
+      drawScene();
+    }
+
+    function updateElevOffset(axis, val) {
+      const num = Number(val) || 0;
+      if (axis === 'x') elevExtraX = num;
+      if (axis === 'y') elevExtraY = num;
+      drawScene();
+    }
+
+    const canvasEl = document.getElementById('scene');
+    canvasEl.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      canvasEl.setPointerCapture(e.pointerId);
+    });
+    canvasEl.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      yaw += dx * 0.01;
+      pitch = Math.max(-1.3, Math.min(1.3, pitch + dy * 0.01));
+      drawScene();
+    });
+    canvasEl.addEventListener('pointerup', (e) => {
+      dragging = false;
+      if (canvasEl.hasPointerCapture(e.pointerId)) {
+        canvasEl.releasePointerCapture(e.pointerId);
+      }
+    });
+    canvasEl.addEventListener('pointercancel', () => { dragging = false; });
+
+    window.addEventListener('resize', drawScene);
+    syncPaste();
+  </script>
+</body>
+</html>
